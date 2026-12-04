@@ -16,12 +16,18 @@ class TimeMap {
             return "";
         }
         List<Object[]> list = time.get(key);
-
-        for(int i=list.size() - 1;i>=0;i--){
-            if((int)list.get(i)[0] <= timestamp){
-                return (String)list.get(i)[1];
+        int l = 0, r = list.size() - 1;
+        String res = "";
+        while(l<=r){
+            int mid = l+(r-l)/2;
+            int midTime = (int)list.get(mid)[0];
+            if(midTime <= timestamp){
+                res = (String)list.get(mid)[1];
+                l = mid + 1;
+            }else{
+                r = mid - 1;
             }
         }
-        return "";
+        return res;
     }
 }
