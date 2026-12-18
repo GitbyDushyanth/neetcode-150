@@ -11,21 +11,21 @@
 
 class Solution {
     public void reorderList(ListNode head) {
-        if(head == null) return;
-        List<ListNode> nodes = new ArrayList<>();
-        ListNode curr = head;
-        while(curr != null){
-            nodes.add(curr);
-            curr = curr.next;
+        solve(head, head.next);
+    }
+    private ListNode solve(ListNode root, ListNode curr){
+        if(curr == null) return root;
+
+        root = solve(root, curr.next);
+        if(root == null) return null;
+        ListNode tmp = null;
+        if(root == curr || root.next == curr) {
+            curr.next = null;
+        }else{
+            tmp = root.next;
+            root.next = curr;
+            curr.next = tmp;
         }
-        int i = 0, j = nodes.size() - 1;
-        while(i < j) {
-            nodes.get(i).next = nodes.get(j);
-            i++;
-            if(i >= j) break;
-            nodes.get(j).next = nodes.get(i);
-            j--;
-        }
-        nodes.get(i).next = null;
+        return tmp;
     }
 }
