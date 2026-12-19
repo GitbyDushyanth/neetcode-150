@@ -17,33 +17,17 @@ class Solution {
             cnt++;
             curr = curr.next;
         }
-        // System.out.println(cnt);
-        int[] a = new int[cnt];
+        int removeIndex = cnt - n;
+        if(removeIndex == 0) return head.next;
+
         curr = head;
-        int i=0;
-        while(i<cnt){
-            a[i++] = curr.val;
+        for(int i=0;i<cnt;i++){
+            if((i+1) == removeIndex) {
+                curr.next = curr.next.next;
+                break;
+            }
             curr = curr.next;
         }
-        // System.out.println(Arrays.toString(a));
-        curr = head;
-        if (cnt == 1 && n == 1) return null;
-        
-        curr = head;
-        ListNode prev = null;
-        
-        for(int j = 0; j < cnt; j++){
-            if(j == cnt - n) continue; 
-            
-            curr.val = a[j];
-            prev = curr;
-            curr = curr.next;
-        }
-        
-        if (prev != null) {
-            prev.next = null;
-        }
-        
         return head;
     }
 }
